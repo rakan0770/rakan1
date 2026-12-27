@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!-- تحديد اللغة العربية واتجاه الصفحة من اليمين إلى اليسار -->
+<html lang="ar" dir="rtl">
+<head>
+  <!-- دعم الترميز العالمي للحروف العربية والرموز دون تكسّر -->
+  <meta charset="UTF-8" />
+  <!-- ضبط عرض الصفحة لتتجاوب مع شاشات الجوال والأجهزة اللوحية -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- العنوان الذي يظهر في تبويب المتصفح -->
+  <title>الملف التعريفي — راكان خالد فرج المحب</title>
+  <!-- ربط ملف التنسيقات الخارجي الموجود في نفس المجلد -->
+  <link rel="stylesheet" href="portfolio.css" />
+</head>
+<body>
+  <!-- شريط التنقل العلوي -->
+  <header class="navbar">
+    <!-- الشعار النصي (تفاعلي عند النقر عبر JavaScript) -->
+    <div class="logo">راكان المحب</div>
+
+    <!-- روابط التنقل السريع إلى أقسام الصفحة -->
+    <nav class="nav-links" aria-label="التنقل الرئيسي">
+      <a href="#about">نبذة عني</a>
+      <a href="#projects">أعمالي</a>
+      <a href="#contact-section">تواصل معي</a>
+    </nav>
+
+    <!-- زر التبديل بين الوضع النهاري والوضع الليلي -->
+    <button type="button" id="theme-toggle" class="theme-btn" aria-pressed="false">
+      الوضع الليلي
+    </button>
+  </header>
+
+  <!-- الحاوية الرئيسية لمحتوى الصفحة -->
+  <main class="container">
+    <!-- القسم الأول: البطاقة التعريفية -->
+    <section id="about" class="profile-card" aria-labelledby="about-heading">
+      <h1 id="about-heading">راكان خالد فرج المحب</h1>
+      <p class="role">متدرب في إمارة منطقة عسير — قسم تقنية المعلومات</p>
+      <p class="bio">
+        خريج دبلوم برمجة، مهتم بتطوير تطبيقات الويب التفاعلية، الذكاء الاصطناعي الحديث، واختبار وفحص المحولات الشبكية.
+      </p>
+    </section>
+
+    <!-- القسم الثاني: معرض الأعمال والمشاريع -->
+    <section id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading" class="section-title">أعمالي ومشاريعي</h2>
+
+      <!-- شريط أزرار تصفية المشاريع حسب الفئة (data-filter يقرأه الجافاسكربت) -->
+      <div class="filter-bar" role="group" aria-label="تصفية المشاريع">
+        <button type="button" class="filter-btn active" data-filter="all">الكل</button>
+        <button type="button" class="filter-btn" data-filter="web">تطبيقات ويب</button>
+        <button type="button" class="filter-btn" data-filter="network">شبكات ودعم</button>
+      </div>
+
+      <!-- حاوية فارغة يقوم portfolio.js بتعبئتها ببطاقات المشاريع ديناميكياً -->
+      <div id="projects-grid" class="projects-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- القسم الثالث: نموذج التواصل وسجل الرسائل -->
+    <section id="contact-section" class="profile-card" aria-labelledby="contact-heading">
+      <h2 id="contact-heading" class="section-title">تواصل معي</h2>
+
+      <!-- novalidate يوقف رسائل المتصفح الافتراضية لنستخدم التحقق المخصص في JS -->
+      <form id="contact-form" novalidate>
+        <p>
+          <label for="sender-name">الاسم الكامل:</label><br />
+          <input id="sender-name" type="text" placeholder="أدخل اسمك" />
+        </p>
+        <p>
+          <label for="sender-email">البريد الإلكتروني:</label><br />
+          <input id="sender-email" type="email" placeholder="name@example.com" />
+        </p>
+        <p>
+          <label for="sender-message">الرسالة:</label><br />
+          <textarea id="sender-message" rows="3" placeholder="اكتب رسالتك هنا..."></textarea>
+        </p>
+        <button type="submit" class="submit-btn">إرسال الرسالة</button>
+      </form>
+
+      <!-- فقرة لعرض رسالة الخطأ أو تأكيد الإرسال الفوري -->
+      <p id="form-status" aria-live="polite"></p>
+
+      <!-- لوحة عرض الرسائل المحفوظة في localStorage -->
+      <div class="messages-panel" aria-live="polite">
+        <div class="messages-header">
+          <h3>الرسائل المحفوظة</h3>
+          <button type="button" id="clear-messages-btn" class="clear-btn">مسح السجل</button>
+        </div>
+        <!-- قائمة فارغة يعرض فيها الجافاسكربت الرسائل المخزنة -->
+        <ul id="messages-list" class="messages-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- زر عائم للعودة السريعة إلى أعلى الصفحة (يظهر بعد التمرير) -->
+  <button type="button" id="scroll-top-btn" class="scroll-top-btn" aria-label="العودة إلى الأعلى" hidden>
+    ↑ الأعلى
+  </button>
+
+  <!-- ذيل الصفحة -->
+  <footer class="footer">
+    <p>راكان خالد فرج المحب — أبها، منطقة عسير</p>
+  </footer>
+
+  <!-- ربط ملف الجافاسكربت في نهاية body لضمان تحميل عناصر HTML قبله -->
+  <script src="portfolio.js"></script>
+</body>
+</html>
